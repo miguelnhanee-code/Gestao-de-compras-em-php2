@@ -30,20 +30,21 @@ $fornecedores = listarFornecedor();
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>CADASTRAR PRODUTO</title>
-    <link rel='stylesheet' href='../css/CadstrarProduto.css'>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/tema-bootstrap.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="navbar">
-        <div class="marca">
-            <img src="img/logo.png" alt="Logo" class="marca-logo">
-            <div class="titulo-marca">SISTEMA DE<br />GESTAO DE COMPRAS</div>
+    <div class="menu-verde d-flex flex-column position-fixed top-0 start-0 vh-100 col-2 py-4 overflow-y-auto z-3 text-white bg-verde-escuro">
+        <div class="d-flex align-items-center gap-2 px-3 pb-4">
+            <img src="img/logo.png" alt="Logo" class="w-auto" height="40">
+            <div class="fw-bold small lh-sm text-white">SISTEMA DE<br />GESTAO DE COMPRAS</div>
         </div>
 
 
-        <nav class="navlinks">
-            <a href="Dashboard.php"><span class="icone"></span>Inicio</a>
+        <nav class="nav flex-column flex-nowrap flex-grow-1">
+            <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="Dashboard.php"><span></span>Inicio</a>
 
             <?php
             if (temPermissao('criar') || temPermissao('listar')) {
@@ -76,134 +77,134 @@ $fornecedores = listarFornecedor();
                     $paginaCliente = 'listarClientes.php';
                 }
             ?>
-                <a href="<?= $paginaContinente ?>"><span class="icone"></span>CONTINENTE</a>
-                <a href="<?= $paginaPais ?>"><span class="icone"></span>PAÍS</a>
-                <a href="<?= $paginaProvincia ?>"><span class="icone"></span>PROVÍNCIA</a>
-                <a href="<?= $paginaDistrito ?>"><span class="icone"></span>DISTRITO</a>
-                <a href="<?= $paginaPosto ?>"><span class="icone"></span>POSTO ADMINISTRATIVO</a>
-                <a href="<?= $paginaLocalidade ?>"><span class="icone"></span>LOCALIDADE</a>
-                <a href="<?= $paginaBairro ?>"><span class="icone"></span>BAIRRO</a>
-                <a class="on" href="<?= $paginaProduto ?>"><span class="icone"></span>PRODUTO</a>
-                <a href="<?= $paginaFornecedor ?>"><span class="icone"></span>FORNECEDOR</a>
-                <a href="<?= $paginaCompra ?>"><span class="icone"></span>COMPRA</a>
-                <a href="<?= $paginaCaixa ?>"><span class="icone"></span>CAIXA</a>
-                <a href="<?= $paginaCliente ?>"><span class="icone"></span>CLIENTE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaContinente ?>"><span></span>CONTINENTE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaPais ?>"><span></span>PAÍS</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaProvincia ?>"><span></span>PROVÍNCIA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaDistrito ?>"><span></span>DISTRITO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaPosto ?>"><span></span>POSTO ADMINISTRATIVO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaLocalidade ?>"><span></span>LOCALIDADE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaBairro ?>"><span></span>BAIRRO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white active bg-primary text-white" href="<?= $paginaProduto ?>"><span></span>PRODUTO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaFornecedor ?>"><span></span>FORNECEDOR</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCompra ?>"><span></span>COMPRA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCaixa ?>"><span></span>CAIXA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCliente ?>"><span></span>CLIENTE</a>
 
             <?php } ?>
 
             <?php if (temPermissao('gerir_utilizador')) { ?>
-                <a href="cadastarUtilizadores.php"><span class="icone"></span>UTILIZADORES</a>
-                <a href="Perfil.php"><span class="icone"></span>Configurar Perfil</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="cadastarUtilizadores.php"><span></span>UTILIZADORES</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="Perfil.php"><span></span>Configurar Perfil</a>
             <?php } ?>
 
             <?php if (temPermissao('gerir_log')) { ?>
-                <a href="ListarLog.php"><span class="icone"></span>Log</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="ListarLog.php"><span></span>Log</a>
             <?php } ?>
         </nav>
 
 
-        <div style="margin: 15px;">
-            <p>Olá, <?= isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</p>
-            <p>Perfil: <?= isset($_SESSION['perfil']) ? $_SESSION['perfil'] : ''; ?></p>
+        <div class="m-3">
+            <p class="mb-0">Olá, <?= isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</p>
+            <p class="mb-0">Perfil: <?= isset($_SESSION['perfil']) ? $_SESSION['perfil'] : ''; ?></p>
         </div>
-        <a href="alterarSenha.php" class="sair">Alterar Senha</a>
-        <a href="logout.php" class="sair">Log out</a>
+        <a class="nav-link d-flex align-items-center gap-2 px-4 small mt-2 pt-3 border-top border-white border-opacity-10 text-white opacity-75" href="alterarSenha.php">Alterar Senha</a>
+        <a class="nav-link d-flex align-items-center gap-2 px-4 small mt-2 pt-3 border-top border-white border-opacity-10 text-white opacity-75" href="logout.php">Log out</a>
     </div>
 
-    <div class="mae">
+    <div class="col-10 offset-2 min-vh-100 d-flex flex-column px-5 pt-5 pb-5 bg-white bg-fundo">
 
-        <div class="cabecalho">
-            <div class="abas">
-                <div class="aba abaAtiva">CADASTRO DE PRODUTO</div>
-                <?php if (temPermissao('listar')) { ?><a href="ListarProduto.php" class="aba">LISTA DE PRODUTOS</a><?php } ?>
+        <div class="sticky-top bg-white bg-opacity-75 pt-1 mb-4">
+            <div class="nav nav-underline border-bottom border-2 col-xl-10 mx-auto">
+                <div class="nav-link px-1 py-2 small active fw-bold text-success">CADASTRO DE PRODUTO</div>
+                <?php if (temPermissao('listar')) { ?><a href="ListarProduto.php" class="nav-link px-1 py-2 small text-secondary">LISTA DE PRODUTOS</a><?php } ?>
             </div>
         </div>
 
-        <div class="dalheee">
-            <div class="card">
+        <div class="d-flex justify-content-center w-100">
+            <div class="card col-12 col-xl-10 mx-auto bg-white bg-opacity-25 border-white border-opacity-50 shadow px-5 py-4">
                 <form method="post">
 
-                    <div class="topo">
-                        <h1 class="titulo">
+                    <div class="mb-4 pb-3 border-bottom">
+                        <h1 class="fs-5 mb-0">
                             <strong>Novo produto</strong>
                         </h1>
                     </div>
 
-                    <div class="campo">
-                        <div class="campoTipo">
-                            <label class="label">
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0">
                                 <strong>Nome do produto</strong>
                             </label>
                         </div>
 
-                        <input type="text" name="produto" class="input" required>
+                        <input type="text" name="produto" class="form-control bg-white bg-opacity-75 py-2" required>
                     </div>
 
-                    <div class="linha">
+                    <div class="d-flex gap-3">
 
-                        <div class="campo campoFlex">
-                            <div class="campoTipo">
-                                <label class="label">
+                        <div class="mb-3 flex-fill">
+                            <div class="mb-1">
+                                <label class="form-label small mb-0">
                                     <strong>Preço unitário</strong>
                                 </label>
                             </div>
 
-                            <input type="number" name="precoUnitario" class="input" placeholder="0.00" required>
+                            <input type="number" name="precoUnitario" class="form-control bg-white bg-opacity-75 py-2" placeholder="0.00" required>
                         </div>
 
 
-                        <div class="campo campoFlex">
-                            <div class="campoTipo">
-                                <label class="label">
+                        <div class="mb-3 flex-fill">
+                            <div class="mb-1">
+                                <label class="form-label small mb-0">
                                     <strong>Unidade Medida</strong>
                                 </label>
                             </div>
-                            <input type="text" name="unidadeMedida" class="input" required>
+                            <input type="text" name="unidadeMedida" class="form-control bg-white bg-opacity-75 py-2" required>
                         </div>
 
-                        <div class="campo campoFlex">
-                            <div class="campoTipo">
-                                <label class="label">
+                        <div class="mb-3 flex-fill">
+                            <div class="mb-1">
+                                <label class="form-label small mb-0">
                                     <strong>Stock</strong>
                                 </label>
                             </div>
 
-                            <input type="number" name="stock" class="input" placeholder="0" required>
+                            <input type="number" name="stock" class="form-control bg-white bg-opacity-75 py-2" placeholder="0" required>
                         </div>
 
                     </div>
-                    <div class="campo campoFlex">
-                        <div class="campoTipo">
-                            <label class="label">
+                    <div class="mb-3 flex-fill">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0">
                                 <strong>Data de Confecao</strong>
                             </label>
                         </div>
 
-                        <input type="date" name="dataConfeccao" class="input" required>
+                        <input type="date" name="dataConfeccao" class="form-control bg-white bg-opacity-75 py-2" required>
                     </div>
 
-                    <div class="linha">
+                    <div class="d-flex gap-3">
 
-                        <div class="campo campoFlex">
-                            <div class="campoTipo">
-                                <label class="label">
+                        <div class="mb-3 flex-fill">
+                            <div class="mb-1">
+                                <label class="form-label small mb-0">
                                     <strong>Data de validade</strong>
                                 </label>
                             </div>
 
-                            <input type="date" name="dataValidade" class="input" required>
+                            <input type="date" name="dataValidade" class="form-control bg-white bg-opacity-75 py-2" required>
                         </div>
 
 
 
-                        <div class="campo campoFlex">
-                            <div class="campoTipo">
-                                <label class="label">
+                        <div class="mb-3 flex-fill">
+                            <div class="mb-1">
+                                <label class="form-label small mb-0">
                                     <strong>Fornecedor</strong>
                                 </label>
                             </div>
 
-                            <select name="idFornecedor" class="input" required>
+                            <select name="idFornecedor" class="form-select bg-white bg-opacity-75 py-2" required>
                                 <option value="">Seleccione o fornecedor</option>
 
                                 <?php foreach ($fornecedores as $fornecedor) { ?>
@@ -215,8 +216,8 @@ $fornecedores = listarFornecedor();
                         </div>
 
                     </div>
-                    <div class="acao">
-                        <button type="submit" name="gravar" class="botao"> Cadastrar produto </button>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" name="gravar" class="btn btn-botao fw-bold px-4 py-2 text-nowrap"> Cadastrar produto </button>
                     </div>
 
                 </form>
@@ -227,5 +228,8 @@ $fornecedores = listarFornecedor();
     </div>
 
 </body>
+    <!-- Inclusão do jQuery e validações -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../javaScript/validacao.js"></script>
 
 </html>

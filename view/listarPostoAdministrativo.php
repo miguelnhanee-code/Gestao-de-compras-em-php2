@@ -65,23 +65,24 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>LISTAR POSTOS ADMINISTRATIVOS</title>
-    <link rel="stylesheet" href="../css/ListarProduto.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/tema-bootstrap.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="navbar">
+    <div class="menu-verde d-flex flex-column position-fixed top-0 start-0 vh-100 col-2 py-4 overflow-y-auto z-3 text-white bg-verde-escuro">
 
-        <div class="marca">
-            <img src="img/logo.png" alt="Logo" class="marca-logo">
-            <div class="titulo-marca">
+        <div class="d-flex align-items-center gap-2 px-3 pb-4">
+            <img src="img/logo.png" alt="Logo" class="w-auto" height="40">
+            <div class="fw-bold small lh-sm text-white">
                 SISTEMA DE<br>
                 GESTAO DE COMPRAS
             </div>
         </div>
 
-        <nav class="navlinks">
-            <a href="Dashboard.php"><span class="icone"></span>Inicio</a>
+        <nav class="nav flex-column flex-nowrap flex-grow-1">
+            <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="Dashboard.php"><span></span>Inicio</a>
 
             <?php
             if (temPermissao('criar') || temPermissao('listar')) {
@@ -114,54 +115,54 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                     $paginaCliente = 'listarClientes.php';
                 }
             ?>
-                <a href="<?= $paginaContinente ?>"><span class="icone"></span>CONTINENTE</a>
-                <a href="<?= $paginaPais ?>"><span class="icone"></span>PAÍS</a>
-                <a href="<?= $paginaProvincia ?>"><span class="icone"></span>PROVÍNCIA</a>
-                <a href="<?= $paginaDistrito ?>"><span class="icone"></span>DISTRITO</a>
-                <a class="on" href="<?= $paginaPosto ?>"><span class="icone"></span>POSTO ADMINISTRATIVO</a>
-                <a href="<?= $paginaLocalidade ?>"><span class="icone"></span>LOCALIDADE</a>
-                <a href="<?= $paginaBairro ?>"><span class="icone"></span>BAIRRO</a>
-                <a href="<?= $paginaProduto ?>"><span class="icone"></span>PRODUTO</a>
-                <a href="<?= $paginaFornecedor ?>"><span class="icone"></span>FORNECEDOR</a>
-                <a href="<?= $paginaCompra ?>"><span class="icone"></span>COMPRA</a>
-                <a href="<?= $paginaCaixa ?>"><span class="icone"></span>CAIXA</a>
-                <a href="<?= $paginaCliente ?>"><span class="icone"></span>CLIENTE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaContinente ?>"><span></span>CONTINENTE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaPais ?>"><span></span>PAÍS</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaProvincia ?>"><span></span>PROVÍNCIA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaDistrito ?>"><span></span>DISTRITO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white active bg-primary text-white" href="<?= $paginaPosto ?>"><span></span>POSTO ADMINISTRATIVO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaLocalidade ?>"><span></span>LOCALIDADE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaBairro ?>"><span></span>BAIRRO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaProduto ?>"><span></span>PRODUTO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaFornecedor ?>"><span></span>FORNECEDOR</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCompra ?>"><span></span>COMPRA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCaixa ?>"><span></span>CAIXA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCliente ?>"><span></span>CLIENTE</a>
 
             <?php } ?>
 
             <?php if (temPermissao('gerir_utilizador')) { ?>
-                <a href="cadastarUtilizadores.php"><span class="icone"></span>UTILIZADORES</a>
-                <a href="Perfil.php"><span class="icone"></span>Configurar Perfil</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="cadastarUtilizadores.php"><span></span>UTILIZADORES</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="Perfil.php"><span></span>Configurar Perfil</a>
             <?php } ?>
 
             <?php if (temPermissao('gerir_log')) { ?>
-                <a href="ListarLog.php"><span class="icone"></span>Log</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="ListarLog.php"><span></span>Log</a>
             <?php } ?>
         </nav>
 
-        <div style="margin: 15px;">
-            <p>Olá, <?= isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</p>
-            <p>Perfil: <?= isset($_SESSION['perfil']) ? $_SESSION['perfil'] : ''; ?></p>
+        <div class="m-3">
+            <p class="mb-0">Olá, <?= isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</p>
+            <p class="mb-0">Perfil: <?= isset($_SESSION['perfil']) ? $_SESSION['perfil'] : ''; ?></p>
         </div>
 
-        <a href="alterarSenha.php" class="sair">Alterar Senha</a>
-        <a href="logout.php" class="sair">Log out</a>
+        <a class="nav-link d-flex align-items-center gap-2 px-4 small mt-2 pt-3 border-top border-white border-opacity-10 text-white opacity-75" href="alterarSenha.php">Alterar Senha</a>
+        <a class="nav-link d-flex align-items-center gap-2 px-4 small mt-2 pt-3 border-top border-white border-opacity-10 text-white opacity-75" href="logout.php">Log out</a>
 
     </div>
 
-    <div class="mae">
+    <div class="col-10 offset-2 min-vh-100 d-flex flex-column px-5 pt-5 pb-5 bg-white bg-fundo">
 
-        <div class="cabecalho">
+        <div class="sticky-top bg-white bg-opacity-75 pt-1 mb-4">
 
-            <div class="abas">
+            <div class="nav nav-underline border-bottom border-2 col-xl-10 mx-auto">
 
                 <?php if (temPermissao('criar')) { ?>
-                    <a href="cadastrarPostoAdministrativo.php" class="aba">
+                    <a href="cadastrarPostoAdministrativo.php" class="nav-link px-1 py-2 small text-secondary">
                         CADASTRO DE POSTOS ADMINISTRATIVOS
                     </a>
                 <?php } ?>
 
-                <div class="aba abaAtiva">
+                <div class="nav-link px-1 py-2 small active fw-bold text-success">
                     LISTA DE POSTOS ADMINISTRATIVOS
                 </div>
 
@@ -169,24 +170,24 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
 
         </div>
 
-        <div class="dalheee">
+        <div class="d-flex justify-content-center w-100">
 
-            <div class="card">
+            <div class="card col-12 col-xl-10 mx-auto bg-white bg-opacity-25 border-white border-opacity-50 shadow px-5 py-4">
 
-                <div class="topo">
-                    <h1 class="titulo">
+                <div class="mb-4 pb-3 border-bottom">
+                    <h1 class="fs-5 mb-0">
                         <strong>Lista de Postos Administrativos</strong>
                     </h1>
                 </div>
 
                 <?php if (temPermissao('pesquisar')) { ?>
                     <form method="post">
-                        <div class="linha">
-                            <div class="campo campoBusca">
-                                <input type="text" name="pesquisaCampo" class="input" placeholder="Pesquisar posto administrativo ou distrito" value="">
+                        <div class="d-flex gap-3">
+                            <div class="mb-3 col-4">
+                                <input type="text" name="pesquisaCampo" class="form-control bg-white bg-opacity-75 py-2" placeholder="Pesquisar posto administrativo ou distrito" value="">
                             </div>
-                            <div class="campo">
-                                <button type="submit" name="pesquisarBt" class="botao"> Pesquisar </button>
+                            <div class="mb-3">
+                                <button type="submit" name="pesquisarBt" class="btn btn-botao fw-bold px-4 py-2 text-nowrap"> Pesquisar </button>
                             </div>
 
                         </div>
@@ -195,16 +196,16 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
 
                 <?php } ?>
 
-                <div class="tabela">
+                <div class="table-responsive">
 
-                    <table>
+                    <table class="table table-bordered table-striped table-hover small mb-0 align-middle">
 
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Nome do Posto Administrativo</th>
-                                <th>Distrito</th>
-                                <th>Acao</th>
+                                <th class="bg-primary text-white fw-normal">ID</th>
+                                <th class="bg-primary text-white fw-normal">Nome do Posto Administrativo</th>
+                                <th class="bg-primary text-white fw-normal">Distrito</th>
+                                <th class="bg-primary text-white fw-normal">Acao</th>
                             </tr>
                         </thead>
 
@@ -233,16 +234,16 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
 
                                         <td>
 
-                                            <div class="acoes">
+                                            <div class="d-flex gap-2">
 
                                                 <?php
                                                 if (temPermissao('actualizar') ||  temPermissao('remover')) {
                                                 ?>
                                                     <?php if (temPermissao('actualizar')) { ?>
-                                                        <a href="#editar-<?= $posto->getIdPostoAdministrativo() ?>" class="botaoAtualizar"> Editar </a>
+                                                        <a href="#editar-<?= $posto->getIdPostoAdministrativo() ?>" data-bs-toggle="modal" class="btn btn-sm btn-atualizar fw-bold"> Editar </a>
                                                     <?php } ?>
                                                     <?php if (temPermissao('remover')) { ?>
-                                                        <a href="#remover-<?= $posto->getIdPostoAdministrativo() ?>" class="botaoRemover"> REMOVER
+                                                        <a href="#remover-<?= $posto->getIdPostoAdministrativo() ?>" data-bs-toggle="modal" class="btn btn-sm btn-remover fw-bold"> REMOVER
                                                         </a>
                                                     <?php } ?>
 
@@ -267,37 +268,37 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                         <!-- MODAL EDITAR -->
 
                         <div
-                            class="modalFundo"
+                            class="modal fade"
                             id="editar-<?= $posto->getIdPostoAdministrativo() ?>">
 
-                            <div class="modalCaixa">
+                            <div class="modal-dialog modal-dialog-centered"><div class="modal-content px-4 py-4">
 
-                                <div class="modalTopo">
-                                    <h2 class="titulo">
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                    <h2 class="fs-5 mb-0">
                                         Editar Posto Administrativo
                                     </h2>
 
-                                    <a href="#" class="modalFechar">x</a>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                                 </div>
 
                                 <form method="post" action="">
                                     <input type="hidden" name="id" value="<?= $posto->getIdPostoAdministrativo() ?>">
-                                    <div class="campo">
+                                    <div class="mb-3">
 
-                                        <div class="campoTipo">
-                                            <label class="label">
+                                        <div class="mb-1">
+                                            <label class="form-label small mb-0">
                                                 <strong>Nome do Posto Administrativo</strong>
                                             </label>
                                         </div>
 
-                                        <input type="text" name="nomePostoAdministrativo" class="input" value="<?= ($posto->getNomePostoAdministrativo()) ?>" required>
+                                        <input type="text" name="nomePostoAdministrativo" class="form-control bg-white bg-opacity-75 py-2" value="<?= ($posto->getNomePostoAdministrativo()) ?>" required>
 
                                     </div>
-                                    <div class="campo">
-                                        <label class="label">
+                                    <div class="mb-3">
+                                        <label class="form-label small mb-0">
                                             <strong>Distrito</strong>
                                         </label>
-                                        <select name="idDistrito" class="input" required>
+                                        <select name="idDistrito" class="form-select bg-white bg-opacity-75 py-2" required>
                                             <option value="">
                                                 Selecione um distrito
                                             </option>
@@ -307,11 +308,11 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                                             <?php } ?>
                                         </select>
                                     </div>
-                                    <div class="acao">
-                                        <button type="submit" name="guardar" class="botao"> Guardar</button>
+                                    <div class="d-flex justify-content-end">
+                                        <button type="submit" name="guardar" class="btn btn-botao fw-bold px-4 py-2 text-nowrap"> Guardar</button>
                                     </div>
                                 </form>
-                            </div>
+                            </div></div>
                         </div>
 
                         <!-- FIM MODAL EDITAR -->
@@ -323,40 +324,40 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                         <!-- MODAL REMOVER -->
 
                         <div
-                            class="modalFundo"
+                            class="modal fade"
                             id="remover-<?= $posto->getIdPostoAdministrativo() ?>">
 
-                            <div class="modalCaixa">
+                            <div class="modal-dialog modal-dialog-centered"><div class="modal-content px-4 py-4">
 
-                                <div class="modalTopo">
-                                    <h2 class="titulo">
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                    <h2 class="fs-5 mb-0">
                                         Remover Posto Administrativo
                                     </h2>
 
-                                    <a href="#" class="modalFechar">x</a>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                                 </div>
 
                                 <form method="post" action="">
 
                                     <input type="hidden" name="id" value="<?= $posto->getIdPostoAdministrativo() ?>">
 
-                                    <div class="campo">
+                                    <div class="mb-3">
 
-                                        <label class="label">
+                                        <label class="form-label small mb-0">
                                             <strong>Nome do Posto Administrativo</strong>
                                         </label>
 
-                                        <input type="text" class="input" value="<?= $posto->getNomePostoAdministrativo() ?>" readonly>
+                                        <input type="text" class="form-control bg-white bg-opacity-75 py-2" value="<?= $posto->getNomePostoAdministrativo() ?>" readonly>
 
                                     </div>
 
 
 
-                                    <div class="campo">
-                                        <label class="label">
+                                    <div class="mb-3">
+                                        <label class="form-label small mb-0">
                                             <strong>Distrito</strong>
                                         </label>
-                                        <select name="idDistrito" class="input" required>
+                                        <select name="idDistrito" class="form-select bg-white bg-opacity-75 py-2" required>
                                             <option value="">
                                                 Selecione um distrito
                                             </option>
@@ -367,13 +368,13 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                                         </select>
                                     </div>
 
-                                    <div class="acao">
-                                        <button type="submit" name="remover" class="botao">REMOVER</button>
+                                    <div class="d-flex justify-content-end">
+                                        <button type="submit" name="remover" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">REMOVER</button>
                                     </div>
 
                                 </form>
 
-                            </div>
+                            </div></div>
 
                         </div>
 
@@ -389,6 +390,9 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../javaScript/validacao.js"></script>
 </body>
 
 </html>

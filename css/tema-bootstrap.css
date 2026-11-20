@@ -1,0 +1,75 @@
+/*
+ * Tema Bootstrap — identidade visual do sistema (verdes) aplicada ao Bootstrap 5.3.
+ * Contém APENAS variáveis do próprio Bootstrap e variantes de componentes (o método
+ * oficial de personalização). Layout, espaçamento e tipografia vêm todos de classes Bootstrap.
+ */
+:root {
+    --bs-body-font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    --bs-body-font-size: .875rem;
+    --bs-primary: #53913e;            /* --verde-primario */
+    --bs-primary-rgb: 83, 145, 62;
+    --bs-success: #558e53;            /* --verde-escuro */
+    --bs-success-rgb: 85, 142, 83;
+    --bs-success-bg-subtle: #eef5ec;  /* --verde-claro */
+    --bs-link-color-rgb: 85, 142, 83;
+    --bs-link-hover-color-rgb: 86, 134, 70; /* --verde-hover */
+    --bs-border-color: #cccccc;
+    --bs-border-radius: 0;
+    --bs-border-radius-sm: 0;
+    --bs-border-radius-lg: 0;
+    --bs-backdrop-bg: #141e0f;
+    --bs-backdrop-opacity: .55;
+}
+
+/* Cores da barra lateral e fundo da área principal */
+.bg-verde-escuro { background-color: #558e53 !important; }
+.bg-fundo {
+    background-image: url("../view/img/FUNDO.png");
+    background-size: 80%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.menu-verde .nav-link:hover { background-color: #274420; color: #fff !important; opacity: 1 !important; }
+
+/* Variantes de botão (variáveis oficiais de .btn) */
+.btn-botao {
+    --bs-btn-color: #fff; --bs-btn-bg: #f4eeee; --bs-btn-border-color: #f4eeee;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #53913e; --bs-btn-hover-border-color: #53913e;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #53913e; --bs-btn-active-border-color: #53913e;
+}
+.btn-verde {
+    --bs-btn-color: #fff; --bs-btn-bg: #53913e; --bs-btn-border-color: #53913e;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #568646; --bs-btn-hover-border-color: #568646;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #568646; --bs-btn-active-border-color: #568646;
+}
+.btn-cinza {
+    --bs-btn-color: #fff; --bs-btn-bg: #cccccc; --bs-btn-border-color: #cccccc;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #568646; --bs-btn-hover-border-color: #568646;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #568646; --bs-btn-active-border-color: #568646;
+}
+.btn-atualizar {
+    --bs-btn-color: #568646; --bs-btn-bg: #eef5ec; --bs-btn-border-color: #eef5ec;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #53913e; --bs-btn-hover-border-color: #53913e;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #53913e; --bs-btn-active-border-color: #53913e;
+}
+.btn-remover {
+    --bs-btn-color: #d1453b; --bs-btn-bg: #fbe3e3; --bs-btn-border-color: #fbe3e3;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #d1453b; --bs-btn-hover-border-color: #d1453b;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #d1453b; --bs-btn-active-border-color: #d1453b;
+}
+
+/* Foco e checkboxes em verde */
+.form-control:focus, .form-select:focus {
+    border-color: #53913e;
+    box-shadow: 0 0 0 1px #53913e;
+}
+.form-check-input:checked { background-color: #53913e; border-color: #53913e; }
+.form-check-input:focus { border-color: #53913e; box-shadow: 0 0 0 .2rem rgba(83, 145, 62, .25); }
+
+/* Tabelas: listras e hover em verde claro */
+.table {
+    --bs-table-border-color: #d7ddd5;
+    --bs-table-striped-bg: rgba(83, 145, 62, .06);
+    --bs-table-hover-bg: rgba(83, 145, 62, .14);
+}

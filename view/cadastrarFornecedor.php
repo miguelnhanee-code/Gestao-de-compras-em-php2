@@ -74,20 +74,21 @@ if (isset($_POST['gravar'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CADASTRAR FORNECEDOR</title>
-    <link rel="stylesheet" href="../css/CadstrarProduto.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/tema-bootstrap.css" rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="navbar">
-        <div class="marca">
-            <img src="img/logo.png" alt="Logo" class="marca-logo">
-            <div class="titulo-marca">SISTEMA DE<br />GESTAO DE COMPRAS</div>
+    <div class="menu-verde d-flex flex-column position-fixed top-0 start-0 vh-100 col-2 py-4 overflow-y-auto z-3 text-white bg-verde-escuro">
+        <div class="d-flex align-items-center gap-2 px-3 pb-4">
+            <img src="img/logo.png" alt="Logo" class="w-auto" height="40">
+            <div class="fw-bold small lh-sm text-white">SISTEMA DE<br />GESTAO DE COMPRAS</div>
         </div>
 
 
-        <nav class="navlinks">
-            <a href="Dashboard.php"><span class="icone"></span>Inicio</a>
+        <nav class="nav flex-column flex-nowrap flex-grow-1">
+            <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="Dashboard.php"><span></span>Inicio</a>
 
             <?php
             if (temPermissao('criar') || temPermissao('listar')) {
@@ -120,86 +121,86 @@ if (isset($_POST['gravar'])) {
                     $paginaCliente = 'listarClientes.php';
                 }
             ?>
-                <a href="<?= $paginaContinente ?>"><span class="icone"></span>CONTINENTE</a>
-                <a href="<?= $paginaPais ?>"><span class="icone"></span>PAÍS</a>
-                <a href="<?= $paginaProvincia ?>"><span class="icone"></span>PROVÍNCIA</a>
-                <a href="<?= $paginaDistrito ?>"><span class="icone"></span>DISTRITO</a>
-                <a href="<?= $paginaPosto ?>"><span class="icone"></span>POSTO ADMINISTRATIVO</a>
-                <a href="<?= $paginaLocalidade ?>"><span class="icone"></span>LOCALIDADE</a>
-                <a href="<?= $paginaBairro ?>"><span class="icone"></span>BAIRRO</a>
-                <a href="<?= $paginaProduto ?>"><span class="icone"></span>PRODUTO</a>
-                <a class="on" href="<?= $paginaFornecedor ?>"><span class="icone"></span>FORNECEDOR</a>
-                <a href="<?= $paginaCompra ?>"><span class="icone"></span>COMPRA</a>
-                <a href="<?= $paginaCaixa ?>"><span class="icone"></span>CAIXA</a>
-                <a href="<?= $paginaCliente ?>"><span class="icone"></span>CLIENTE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaContinente ?>"><span></span>CONTINENTE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaPais ?>"><span></span>PAÍS</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaProvincia ?>"><span></span>PROVÍNCIA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaDistrito ?>"><span></span>DISTRITO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaPosto ?>"><span></span>POSTO ADMINISTRATIVO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaLocalidade ?>"><span></span>LOCALIDADE</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaBairro ?>"><span></span>BAIRRO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaProduto ?>"><span></span>PRODUTO</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white active bg-primary text-white" href="<?= $paginaFornecedor ?>"><span></span>FORNECEDOR</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCompra ?>"><span></span>COMPRA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCaixa ?>"><span></span>CAIXA</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="<?= $paginaCliente ?>"><span></span>CLIENTE</a>
 
             <?php } ?>
 
             <?php if (temPermissao('gerir_utilizador')) { ?>
-                <a href="cadastarUtilizadores.php"><span class="icone"></span>UTILIZADORES</a>
-                <a href="Perfil.php"><span class="icone"></span>Configurar Perfil</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="cadastarUtilizadores.php"><span></span>UTILIZADORES</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="Perfil.php"><span></span>Configurar Perfil</a>
             <?php } ?>
 
             <?php if (temPermissao('gerir_log')) { ?>
-                <a href="ListarLog.php"><span class="icone"></span>Log</a>
+                <a class="nav-link d-flex align-items-center gap-2 px-4 small py-2 border-start border-3 border-white border-opacity-0 text-white opacity-75" href="ListarLog.php"><span></span>Log</a>
             <?php } ?>
         </nav>
 
 
 
-        <div style="margin: 15px;">
-            <p>Olá, <?= isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</p>
-            <p>Perfil: <?= isset($_SESSION['perfil']) ? $_SESSION['perfil'] : ''; ?></p>
+        <div class="m-3">
+            <p class="mb-0">Olá, <?= isset($_SESSION['nome']) ? $_SESSION['nome'] : ''; ?>!</p>
+            <p class="mb-0">Perfil: <?= isset($_SESSION['perfil']) ? $_SESSION['perfil'] : ''; ?></p>
         </div>
-        <a href="alterarSenha.php" class="sair">Alterar Senha</a>
-        <a href="logout.php" class="sair">Log out</a>
+        <a class="nav-link d-flex align-items-center gap-2 px-4 small mt-2 pt-3 border-top border-white border-opacity-10 text-white opacity-75" href="alterarSenha.php">Alterar Senha</a>
+        <a class="nav-link d-flex align-items-center gap-2 px-4 small mt-2 pt-3 border-top border-white border-opacity-10 text-white opacity-75" href="logout.php">Log out</a>
     </div>
 
-    <div class="mae">
+    <div class="col-10 offset-2 min-vh-100 d-flex flex-column px-5 pt-5 pb-5 bg-white bg-fundo">
 
-        <div class="cabecalho">
-            <div class="abas">
-                <div class="aba abaAtiva">CADASTRO DE FORNECEDORES</div>
-                <?php if (temPermissao('listar')) { ?><a href="listarFornecedores.php" class="aba">LISTA DE FORNECEDORES</a><?php } ?>
+        <div class="sticky-top bg-white bg-opacity-75 pt-1 mb-4">
+            <div class="nav nav-underline border-bottom border-2 col-xl-10 mx-auto">
+                <div class="nav-link px-1 py-2 small active fw-bold text-success">CADASTRO DE FORNECEDORES</div>
+                <?php if (temPermissao('listar')) { ?><a href="listarFornecedores.php" class="nav-link px-1 py-2 small text-secondary">LISTA DE FORNECEDORES</a><?php } ?>
 
             </div>
         </div>
 
-        <div class="dalheee">
-            <div class="card">
+        <div class="d-flex justify-content-center w-100">
+            <div class="card col-12 col-xl-10 mx-auto bg-white bg-opacity-25 border-white border-opacity-50 shadow px-5 py-4">
                 <form method="post">
 
                     <!-- Botão por omissão (Enter): grava em vez de filtrar -->
-                    <button type="submit" name="gravar" style="display:none" tabindex="-1" aria-hidden="true"></button>
+                    <button type="submit" name="gravar" class="d-none" tabindex="-1" aria-hidden="true"></button>
 
-                    <div class="topo">
-                        <h1 class="titulo"><strong>Novo fornecedor</strong></h1>
+                    <div class="mb-4 pb-3 border-bottom">
+                        <h1 class="fs-5 mb-0"><strong>Novo fornecedor</strong></h1>
                     </div>
 
-                    <div class="campo">
-                        <div class="campoTipo">
-                            <label class="label"><strong>Nome do fornecedor</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Nome do fornecedor</strong></label>
                         </div>
-                        <input type="text" name="nomeFornecedor" class="input" value="<?= $_POST['nomeFornecedor'] ?? '' ?>" required>
+                        <input type="text" name="nomeFornecedor" class="form-control bg-white bg-opacity-75 py-2" value="<?= $_POST['nomeFornecedor'] ?? '' ?>" required>
                     </div>
 
-                    <div class="campo">
-                        <div class="campoTipo">
-                            <label class="label"><strong>Contacto</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Contacto</strong></label>
                         </div>
-                        <input type="number" name="contacto" class="input" value="<?= $_POST['contacto'] ?? '' ?>" required>
+                        <input type="number" name="contacto" class="form-control bg-white bg-opacity-75 py-2" value="<?= $_POST['contacto'] ?? '' ?>" required>
                     </div>
 
-                    <div class="campo">
-                        <div class="campoTipo">
-                            <label class="label"><strong>Email</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Email</strong></label>
                         </div>
-                        <input type="email" name="email" class="input" value="<?= $_POST['email'] ?? '' ?>" required>
+                        <input type="email" name="email" class="form-control bg-white bg-opacity-75 py-2" value="<?= $_POST['email'] ?? '' ?>" required>
                     </div>
 
-                    <div class="campo campoFlex">
-                        <label class="label"><strong>Continente</strong></label>
-                        <select name="idContinente" class="input">
+                    <div class="mb-3 flex-fill">
+                        <label class="form-label small mb-0"><strong>Continente</strong></label>
+                        <select name="idContinente" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($continentes as $continente) { ?>
                                 <option value="<?= $continente['idContinente'] ?>"
@@ -208,12 +209,12 @@ if (isset($_POST['gravar'])) {
                                 </option>
                             <?php } ?>
                         </select>
-                        <button type="submit" name="filtrar" class="botao-atualizar" formnovalidate>Filtrar países</button>
+                        <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar países</button>
                     </div>
 
-                    <div class="campo campoFlex">
-                        <label class="label"><strong>País</strong></label>
-                        <select name="idPais" class="input">
+                    <div class="mb-3 flex-fill">
+                        <label class="form-label small mb-0"><strong>País</strong></label>
+                        <select name="idPais" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($paises as $pais) { ?>
                                 <?php if ($pais['idContinente'] == $idContinente) { ?>
@@ -224,12 +225,12 @@ if (isset($_POST['gravar'])) {
                                 <?php } ?>
                             <?php } ?>
                         </select>
-                        <button type="submit" name="filtrar" class="botao-atualizar" formnovalidate>Filtrar províncias</button>
+                        <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar províncias</button>
                     </div>
 
-                    <div class="campo campoFlex">
-                        <label class="label"><strong>Província</strong></label>
-                        <select name="idProvincia" class="input" required>
+                    <div class="mb-3 flex-fill">
+                        <label class="form-label small mb-0"><strong>Província</strong></label>
+                        <select name="idProvincia" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($provincias as $provincia) { ?>
                                 <?php if ($provincia['idPais'] == $idPais) { ?>
@@ -240,12 +241,12 @@ if (isset($_POST['gravar'])) {
                                 <?php } ?>
                             <?php } ?>
                         </select>
-                        <button type="submit" name="filtrar" class="botao-atualizar" formnovalidate>Filtrar distritos</button>
+                        <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar distritos</button>
                     </div>
 
-                    <div class="campo campoFlex">
-                        <label class="label"><strong>Distrito</strong></label>
-                        <select name="idDistrito" class="input" required>
+                    <div class="mb-3 flex-fill">
+                        <label class="form-label small mb-0"><strong>Distrito</strong></label>
+                        <select name="idDistrito" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($distritos as $distrito) { ?>
                                 <?php if ($distrito['idProvincia'] == $idProvincia) { ?>
@@ -256,12 +257,12 @@ if (isset($_POST['gravar'])) {
                                 <?php } ?>
                             <?php } ?>
                         </select>
-                        <button type="submit" name="filtrar" class="botao-atualizar" formnovalidate>Filtrar postos</button>
+                        <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar postos</button>
                     </div>
 
-                    <div class="campo campoFlex">
-                        <label class="label"><strong>Posto Administrativo</strong></label>
-                        <select name="idPostoAdministrativo" class="input" required>
+                    <div class="mb-3 flex-fill">
+                        <label class="form-label small mb-0"><strong>Posto Administrativo</strong></label>
+                        <select name="idPostoAdministrativo" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($postos as $posto) { ?>
                                 <?php if ($posto['idDistrito'] == $idDistrito) { ?>
@@ -272,12 +273,12 @@ if (isset($_POST['gravar'])) {
                                 <?php } ?>
                             <?php } ?>
                         </select>
-                        <button type="submit" name="filtrar" class="botao-atualizar" formnovalidate>Filtrar localidades</button>
+                        <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar localidades</button>
                     </div>
 
-                    <div class="campo campoFlex">
-                        <label class="label"><strong>Localidade</strong></label>
-                        <select name="idLocalidade" class="input">
+                    <div class="mb-3 flex-fill">
+                        <label class="form-label small mb-0"><strong>Localidade</strong></label>
+                        <select name="idLocalidade" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($localidades as $l) { ?>
                                 <?php if ($l['idPostoAdministrativo'] == $idPosto) { ?>
@@ -288,12 +289,12 @@ if (isset($_POST['gravar'])) {
                                 <?php } ?>
                             <?php } ?>
                         </select>
-                        <button type="submit" name="filtrar" class="botao-atualizar" formnovalidate>Filtrar bairros</button>
+                        <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar bairros</button>
                     </div>
 
-                    <div class="campo">
-                        <label class="label"><strong>Bairro</strong></label>
-                        <select name="idBairro" class="input" required>
+                    <div class="mb-3">
+                        <label class="form-label small mb-0"><strong>Bairro</strong></label>
+                        <select name="idBairro" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($bairros as $bairro) { ?>
                                 <?php if ($bairro->getIdLocalidade() == $idLocalidade) { ?>
@@ -306,22 +307,22 @@ if (isset($_POST['gravar'])) {
                         </select>
                     </div>
 
-                    <div class="campo">
-                        <div class="campoTipo">
-                            <label class="label"><strong>Quarteirão</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Quarteirão</strong></label>
                         </div>
-                        <input type="text" name="quarteirao" class="input" value="<?= $_POST['quarteirao'] ?? '' ?>" required>
+                        <input type="text" name="quarteirao" class="form-control bg-white bg-opacity-75 py-2" value="<?= $_POST['quarteirao'] ?? '' ?>" required>
                     </div>
 
-                    <div class="campo">
-                        <div class="campoTipo">
-                            <label class="label"><strong>Nº da Empresa</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Nº da Empresa</strong></label>
                         </div>
-                        <input type="text" name="nrEmpresa" class="input" value="<?= $_POST['nrEmpresa'] ?? '' ?>" required>
+                        <input type="text" name="nrEmpresa" class="form-control bg-white bg-opacity-75 py-2" value="<?= $_POST['nrEmpresa'] ?? '' ?>" required>
                     </div>
 
-                    <div class="acao">
-                        <button type="submit" name="gravar" class="botao">Cadastrar fornecedor</button>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" name="gravar" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">Cadastrar fornecedor</button>
                     </div>
 
                 </form>
@@ -330,6 +331,8 @@ if (isset($_POST['gravar'])) {
 
     </div>
 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../javaScript/validacao.js"></script>
 </body>
 
 </html>
