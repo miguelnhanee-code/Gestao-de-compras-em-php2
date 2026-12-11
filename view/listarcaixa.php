@@ -192,7 +192,7 @@ if (temPermissao('pesquisar') && isset($_POST['pesquisarBt'])) {
                                             <?php } ?>
                                             <?php if (temPermissao('remover')) {
                                                 $idCaixa = $caixa->getIdCaixa();   ?>
-                                                <a href="#remover-<?= $idCaixa ?>" data-bs-toggle="modal" class="btn btn-sm btn-remover fw-bold"> REMOVER </a> <?php } ?>
+                                                <a href="#remover-<?= $idCaixa ?>" data-bs-toggle="modal" class="btn btn-sm btn-remover fw-bold"> Remover </a> <?php } ?>
 
                                         <?php } ?>
 
@@ -252,7 +252,7 @@ if (temPermissao('pesquisar') && isset($_POST['pesquisarBt'])) {
                                         <!-- <input type="text" name="atualizarCaixa" class="form-control bg-white bg-opacity-75 py-2" value="<?= $caixa->getNomeCaixa() ?>"> -->
                                         <input type="hidden" name="id" value="<?= $caixa->getIdCaixa() ?>">
                                         <div class="d-flex justify-content-end">
-                                            <button name="remover" type="submit" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">REMOVER</button>
+                                            <button name="remover" type="submit" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">Remover</button>
                                         </div>
                                     </form>
                                 </div>

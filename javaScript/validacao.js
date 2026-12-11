@@ -197,22 +197,22 @@ $(document).ready(function () {
      * @param {string} valor - Conteúdo do campo
      * @returns {string} Mensagem de erro ou string vazia se válido
      */
-    window.validarPalavraPasse = function (campo, valor) {
-        if (valor === undefined || valor === null) {
-            return '';
-        }
-        valor = $.trim(valor);
+    // window.validarPalavraPasse = function (campo, valor) {
+    //     if (valor === undefined || valor === null) {
+    //         return '';
+    //     }
+    //     valor = $.trim(valor);
 
-        if (valor === '') {
-            return '';
-        }
+    //     if (valor === '') {
+    //         return '';
+    //     }
 
-        if (valor.length < 8) {
-            return 'A palavra-passe deve ter no mínimo 8 caracteres.';
-        }
+    //     if (valor.length < 8) {
+    //         return 'A palavra-passe deve ter no mínimo 8 caracteres.';
+    //     }
 
-        return '';
-    };
+    //     return '';
+    // };
 
 
     window.validarQuantidade = function (campo, valor) {

@@ -307,13 +307,14 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                                     <div class="mb-3">
                                         <div class="mb-1">
                                             <label class="form-label small mb-0">
-                                                <strong>Nome da província</strong>
+                                                <strong>Remocao da província</strong>
                                             </label>
                                         </div>
-                                        <input type="text" class="form-control bg-white bg-opacity-75 py-2" value="<?= $provincia->getNomeProvincia() ?>" readonly>
+                                        <p>Tem certeza que deseja remover: <strong><?= $provincia->getNomeProvincia() ?></strong></p>
+                                        <!-- <input type="text" class="form-control bg-white bg-opacity-75 py-2" value="<?= $provincia->getNomeProvincia() ?>" readonly> -->
                                     </div>
 
-                                    <div class="mb-3">
+                                    <!-- <div class="mb-3">
                                         <div class="mb-1">
                                             <label class="form-label small mb-0">
                                                 <strong>Nome do país</strong>
@@ -321,7 +322,7 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                                         </div>
 
                                         <input type="text" class="form-control bg-white bg-opacity-75 py-2" value="<?= $provincia->getNomePais() ?>" readonly>
-                                    </div>
+                                    </div> -->
                                     <div class="d-flex justify-content-end">
                                         <button type="submit" name="remover" class="btn btn-botao fw-bold px-4 py-2 text-nowrap"> REMOVER</button>
                                     </div>

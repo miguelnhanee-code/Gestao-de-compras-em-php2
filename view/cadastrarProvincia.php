@@ -34,7 +34,6 @@ if (isset($_POST['gravar'])) {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -129,9 +128,7 @@ if (isset($_POST['gravar'])) {
         <div class="sticky-top bg-white bg-opacity-75 pt-1 mb-4">
             <div class="nav nav-underline border-bottom border-2 col-xl-10 mx-auto">
                 <div class="nav-link px-1 py-2 small active fw-bold text-success">CADASTRO DE PROVÍNCIA</div>
-                <?php if (temPermissao('listar')) { ?>
-                    <a href="listarProvincias.php" class="nav-link px-1 py-2 small text-secondary">LISTA DE PROVÍNCIAS</a>
-                <?php } ?>
+                <?php if (temPermissao('listar')) { ?><a href="listarProvincias.php" class="nav-link px-1 py-2 small text-secondary">LISTA DE PROVÍNCIAS</a><?php } ?>
             </div>
         </div>
 
@@ -146,9 +143,10 @@ if (isset($_POST['gravar'])) {
                         <h1 class="fs-5 mb-0"><strong>Nova província</strong></h1>
                     </div>
 
-
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>Continente</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Continente</strong></label>
+                        </div>
                         <select name="idContinente" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($continentes as $continente) { ?>
@@ -162,7 +160,9 @@ if (isset($_POST['gravar'])) {
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small mb-0"><strong>País</strong></label>
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>País</strong></label>
+                        </div>
                         <select name="idPais" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($paises as $pais) { ?>
@@ -175,7 +175,6 @@ if (isset($_POST['gravar'])) {
                             <?php } ?>
                         </select>
                     </div>
-
 
                     <div class="mb-3">
                         <div class="mb-1">

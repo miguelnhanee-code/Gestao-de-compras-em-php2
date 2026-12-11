@@ -65,8 +65,6 @@ if (isset($_POST['gravar'])) {
     }
 }
 ?>
-
-
 <!DOCTYPE html>
 <html lang="pt">
 
@@ -162,7 +160,6 @@ if (isset($_POST['gravar'])) {
             <div class="nav nav-underline border-bottom border-2 col-xl-10 mx-auto">
                 <div class="nav-link px-1 py-2 small active fw-bold text-success">CADASTRO DE FORNECEDORES</div>
                 <?php if (temPermissao('listar')) { ?><a href="listarFornecedores.php" class="nav-link px-1 py-2 small text-secondary">LISTA DE FORNECEDORES</a><?php } ?>
-
             </div>
         </div>
 
@@ -198,8 +195,10 @@ if (isset($_POST['gravar'])) {
                         <input type="email" name="email" class="form-control bg-white bg-opacity-75 py-2" value="<?= $_POST['email'] ?? '' ?>" required>
                     </div>
 
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>Continente</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Continente</strong></label>
+                        </div>
                         <select name="idContinente" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($continentes as $continente) { ?>
@@ -212,8 +211,10 @@ if (isset($_POST['gravar'])) {
                         <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar países</button>
                     </div>
 
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>País</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>País</strong></label>
+                        </div>
                         <select name="idPais" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($paises as $pais) { ?>
@@ -228,8 +229,10 @@ if (isset($_POST['gravar'])) {
                         <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar províncias</button>
                     </div>
 
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>Província</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Província</strong></label>
+                        </div>
                         <select name="idProvincia" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($provincias as $provincia) { ?>
@@ -244,8 +247,10 @@ if (isset($_POST['gravar'])) {
                         <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar distritos</button>
                     </div>
 
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>Distrito</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Distrito</strong></label>
+                        </div>
                         <select name="idDistrito" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($distritos as $distrito) { ?>
@@ -260,8 +265,10 @@ if (isset($_POST['gravar'])) {
                         <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar postos</button>
                     </div>
 
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>Posto Administrativo</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Posto Administrativo</strong></label>
+                        </div>
                         <select name="idPostoAdministrativo" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($postos as $posto) { ?>
@@ -276,8 +283,10 @@ if (isset($_POST['gravar'])) {
                         <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" formnovalidate>Filtrar localidades</button>
                     </div>
 
-                    <div class="mb-3 flex-fill">
-                        <label class="form-label small mb-0"><strong>Localidade</strong></label>
+                    <div class="mb-3">
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Localidade</strong></label>
+                        </div>
                         <select name="idLocalidade" class="form-select bg-white bg-opacity-75 py-2">
                             <option value="">Selecione</option>
                             <?php foreach ($localidades as $l) { ?>
@@ -293,7 +302,9 @@ if (isset($_POST['gravar'])) {
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small mb-0"><strong>Bairro</strong></label>
+                        <div class="mb-1">
+                            <label class="form-label small mb-0"><strong>Bairro</strong></label>
+                        </div>
                         <select name="idBairro" class="form-select bg-white bg-opacity-75 py-2" required>
                             <option value="">Selecione</option>
                             <?php foreach ($bairros as $bairro) { ?>

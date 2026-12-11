@@ -78,6 +78,6 @@ if (isset($_POST['entrar'])) {
 </body>
     <!-- Inclusão do jQuery e validações -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="../javaScript/validacao.js"></script>
+    <!-- <script src="../javaScript/validacao.js"></script> -->
 
 </html>

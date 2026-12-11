@@ -207,7 +207,7 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                                                 if (temPermissao('remover')) {
                                                 ?>
                                                     <a href="#remover-<?= $localidade->getIdLocalidade() ?>" data-bs-toggle="modal" class="btn btn-sm btn-remover fw-bold">
-                                                        REMOVER
+                                                        Remover
                                                     </a>
                                                 <?php } ?>
 
@@ -258,145 +258,149 @@ if (isset($_POST['pesquisarBt']) && temPermissao('pesquisar')) {
                         ?>
                         <!-- MODAL-->
                         <div class="modal fade" tabindex="-1" aria-hidden="true" id="editar-<?= $localidade->getIdLocalidade() ?>">
-                            <div class="modal-dialog modal-dialog-centered modal-xl"><div class="modal-content px-4 py-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                                    <h2 class="fs-5 mb-0">Editar localidade</h2>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-                                </div>
-
-                                <form method="post" action="#editar-<?= $localidade->getIdLocalidade() ?>">
-                                    <input type="hidden" name="id" value="<?= $localidade->getIdLocalidade() ?>">
-
-                                    <div class="d-flex gap-3">
-                                        <div class="mb-3 flex-fill">
-                                            <label class="form-label small mb-0"><strong>Continente</strong></label>
-                                            <select name="idContinente" class="form-select bg-white bg-opacity-75 py-2">
-                                                <option value="">Selecione</option>
-                                                <?php foreach ($continentes as $continente) { ?>
-                                                    <option value="<?= $continente['idContinente'] ?>"
-                                                        <?= $continente['idContinente'] == $idContinente ? 'selected' : '' ?>>
-                                                        <?= htmlspecialchars($continente['nomeContinente']) ?>
-                                                    </option>
-                                                <?php } ?>
-                                            </select>
-                                            <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border"
-                                             formnovalidate>Filtrar países</button>
-                                        </div>
-
-                                        <div class="mb-3 flex-fill">
-                                            <label class="form-label small mb-0"><strong>País</strong></label>
-                                            <select name="idPais" class="form-select bg-white bg-opacity-75 py-2">
-                                                <option value="">Selecione</option>
-                                                <?php foreach ($paises as $pais) { ?>
-                                                    <?php if ($pais['idContinente'] == $idContinente) { ?>
-                                                        <option value="<?= $pais['idPais'] ?>"
-                                                            <?= $pais['idPais'] == $idPais ? 'selected' : '' ?>>
-                                                            <?= htmlspecialchars($pais['nomePais']) ?>
-                                                        </option>
-                                                    <?php } ?>
-                                                <?php } ?>
-                                            </select>
-                                            <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" 
-                                            formnovalidate>Filtrar províncias</button>
-                                        </div>
-
-                                        <div class="mb-3 flex-fill">
-                                            <label class="form-label small mb-0"><strong>Província</strong></label>
-                                            <select name="idProvincia" class="form-select bg-white bg-opacity-75 py-2">
-                                                <option value="">Selecione</option>
-                                                <?php foreach ($provincias as $provincia) { ?>
-                                                    <?php if ($provincia['idPais'] == $idPais) { ?>
-                                                        <option value="<?= $provincia['idProvincia'] ?>"
-                                                            <?= $provincia['idProvincia'] == $idProvincia ? 'selected' : '' ?>>
-                                                            <?= htmlspecialchars($provincia['nomeProvincia']) ?>
-                                                        </option>
-                                                    <?php } ?>
-                                                <?php } ?>
-                                            </select>
-                                            <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border" 
-                                            formnovalidate>Filtrar distritos</button>
-                                        </div>
+                            <div class="modal-dialog modal-dialog-centered modal-xl">
+                                <div class="modal-content px-4 py-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                        <h2 class="fs-5 mb-0">Editar localidade</h2>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                                     </div>
 
-                                    <div class="d-flex gap-3">
-                                        <div class="mb-3 flex-fill">
-                                            <label class="form-label small mb-0"><strong>Distrito</strong></label>
-                                            <select name="idDistrito" class="form-select bg-white bg-opacity-75 py-2">
-                                                <option value="">Selecione</option>
-                                                <?php foreach ($distritos as $distrito) { ?>
-                                                    <?php if ($distrito['idProvincia'] == $idProvincia) { ?>
-                                                        <option value="<?= $distrito['idDistrito'] ?>"
-                                                            <?= $distrito['idDistrito'] == $idDistrito ? 'selected' : '' ?>>
-                                                            <?= htmlspecialchars($distrito['nomeDistrito']) ?>
+                                    <form method="post" action="#editar-<?= $localidade->getIdLocalidade() ?>">
+                                        <input type="hidden" name="id" value="<?= $localidade->getIdLocalidade() ?>">
+
+                                        <div class="d-flex gap-3">
+                                            <div class="mb-3 flex-fill">
+                                                <label class="form-label small mb-0"><strong>Continente</strong></label>
+                                                <select name="idContinente" class="form-select bg-white bg-opacity-75 py-2">
+                                                    <option value="">Selecione</option>
+                                                    <?php foreach ($continentes as $continente) { ?>
+                                                        <option value="<?= $continente['idContinente'] ?>"
+                                                            <?= $continente['idContinente'] == $idContinente ? 'selected' : '' ?>>
+                                                            <?= htmlspecialchars($continente['nomeContinente']) ?>
                                                         </option>
                                                     <?php } ?>
-                                                <?php } ?>
-                                            </select>
-                                            <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border"
-                                             formnovalidate>Filtrar postos administrativos</button>
-                                        </div>
-
-                                        <div class="mb-3 flex-fill">
-                                            <div class="mb-1">
-                                                <label class="form-label small mb-0"><strong>Posto Administrativo</strong></label>
+                                                </select>
+                                                <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border"
+                                                    formnovalidate>Filtrar países</button>
                                             </div>
-                                            <select name="idPostoAdministrativo" class="form-select bg-white bg-opacity-75 py-2">
-                                                <option value="">Selecione o posto administrativo</option>
-                                                <?php foreach ($postosAdministrativos as $postoAdministrativo) { ?>
-                                                    <?php if ($postoAdministrativo['idDistrito'] == $idDistrito) { ?>
-                                                        <option value="<?= $postoAdministrativo['idPostoAdministrativo'] ?>"
-                                                            <?= $postoAdministrativo['idPostoAdministrativo'] == $idPostoAdministrativoSelecionado ?
-                                                             'selected' : '' ?>>
-                                                            <?= htmlspecialchars($postoAdministrativo['nomePostoAdministrativo']) ?>
-                                                        </option>
+
+                                            <div class="mb-3 flex-fill">
+                                                <label class="form-label small mb-0"><strong>País</strong></label>
+                                                <select name="idPais" class="form-select bg-white bg-opacity-75 py-2">
+                                                    <option value="">Selecione</option>
+                                                    <?php foreach ($paises as $pais) { ?>
+                                                        <?php if ($pais['idContinente'] == $idContinente) { ?>
+                                                            <option value="<?= $pais['idPais'] ?>"
+                                                                <?= $pais['idPais'] == $idPais ? 'selected' : '' ?>>
+                                                                <?= htmlspecialchars($pais['nomePais']) ?>
+                                                            </option>
+                                                        <?php } ?>
                                                     <?php } ?>
-                                                <?php } ?>
-                                            </select>
+                                                </select>
+                                                <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border"
+                                                    formnovalidate>Filtrar províncias</button>
+                                            </div>
+
+                                            <div class="mb-3 flex-fill">
+                                                <label class="form-label small mb-0"><strong>Província</strong></label>
+                                                <select name="idProvincia" class="form-select bg-white bg-opacity-75 py-2">
+                                                    <option value="">Selecione</option>
+                                                    <?php foreach ($provincias as $provincia) { ?>
+                                                        <?php if ($provincia['idPais'] == $idPais) { ?>
+                                                            <option value="<?= $provincia['idProvincia'] ?>"
+                                                                <?= $provincia['idProvincia'] == $idProvincia ? 'selected' : '' ?>>
+                                                                <?= htmlspecialchars($provincia['nomeProvincia']) ?>
+                                                            </option>
+                                                        <?php } ?>
+                                                    <?php } ?>
+                                                </select>
+                                                <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border"
+                                                    formnovalidate>Filtrar distritos</button>
+                                            </div>
                                         </div>
 
-                                        <div class="mb-3 flex-fill">
-                                            <div class="mb-1">
-                                                <label class="form-label small mb-0"><strong>Nome da localidade</strong></label>
+                                        <div class="d-flex gap-3">
+                                            <div class="mb-3 flex-fill">
+                                                <label class="form-label small mb-0"><strong>Distrito</strong></label>
+                                                <select name="idDistrito" class="form-select bg-white bg-opacity-75 py-2">
+                                                    <option value="">Selecione</option>
+                                                    <?php foreach ($distritos as $distrito) { ?>
+                                                        <?php if ($distrito['idProvincia'] == $idProvincia) { ?>
+                                                            <option value="<?= $distrito['idDistrito'] ?>"
+                                                                <?= $distrito['idDistrito'] == $idDistrito ? 'selected' : '' ?>>
+                                                                <?= htmlspecialchars($distrito['nomeDistrito']) ?>
+                                                            </option>
+                                                        <?php } ?>
+                                                    <?php } ?>
+                                                </select>
+                                                <button type="submit" name="filtrar" class="btn btn-sm mt-2 btn-light border"
+                                                    formnovalidate>Filtrar postos administrativos</button>
                                             </div>
-                                            <input type="text" name="atualizarLocalidade" class="form-control bg-white bg-opacity-75 py-2" value="
+
+                                            <div class="mb-3 flex-fill">
+                                                <div class="mb-1">
+                                                    <label class="form-label small mb-0"><strong>Posto Administrativo</strong></label>
+                                                </div>
+                                                <select name="idPostoAdministrativo" class="form-select bg-white bg-opacity-75 py-2">
+                                                    <option value="">Selecione o posto administrativo</option>
+                                                    <?php foreach ($postosAdministrativos as $postoAdministrativo) { ?>
+                                                        <?php if ($postoAdministrativo['idDistrito'] == $idDistrito) { ?>
+                                                            <option value="<?= $postoAdministrativo['idPostoAdministrativo'] ?>"
+                                                                <?= $postoAdministrativo['idPostoAdministrativo'] == $idPostoAdministrativoSelecionado ?
+                                                                    'selected' : '' ?>>
+                                                                <?= htmlspecialchars($postoAdministrativo['nomePostoAdministrativo']) ?>
+                                                            </option>
+                                                        <?php } ?>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+
+                                            <div class="mb-3 flex-fill">
+                                                <div class="mb-1">
+                                                    <label class="form-label small mb-0"><strong>Nome da localidade</strong></label>
+                                                </div>
+                                                <input type="text" name="atualizarLocalidade" class="form-control bg-white bg-opacity-75 py-2" value="
                                             <?= htmlspecialchars($localidade->getNomeLocalidade()) ?>">
+                                            </div>
                                         </div>
-                                    </div>
 
-                                    <div class="d-flex justify-content-end">
-                                        <button type="submit" name="guardar" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">Guardar</button>
-                                    </div>
-                                </form>
-                            </div></div>
+                                        <div class="d-flex justify-content-end">
+                                            <button type="submit" name="guardar" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">Guardar</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
                         <!-- fim da modal -->
                     <?php } ?>
 
                     <?php foreach ($localidades as $localidade) { ?>
-                        <!-- MODAL-->
+                        <!-- MODAL remover-->
                         <div class="modal fade" tabindex="-1" aria-hidden="true" id="remover-<?= $localidade->getIdLocalidade() ?>">
-                            <div class="modal-dialog modal-dialog-centered"><div class="modal-content px-4 py-4">
-                                <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
-                                    <h2 class="fs-5 mb-0">REMOVER LOCALIDADE</h2>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-                                </div>
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content px-4 py-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+                                        <h2 class="fs-5 mb-0">REMOVER LOCALIDADE</h2>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                                    </div>
 
-                                <form method="post" action="">
-                                    <input type="hidden" name="id" value="<?= $localidade->getIdLocalidade() ?>">
+                                    <form method="post" action="">
+                                        <input type="hidden" name="id" value="<?= $localidade->getIdLocalidade() ?>">
 
-                                    <div class="mb-3">
-                                        <div class="mb-1">
-                                            <label class="form-label small mb-0"><strong>Nome da localidade</strong></label>
+                                        <div class="mb-3">
+                                            <div class="mb-1">
+                                                <label class="form-label small mb-0"><strong>Remocao de localidade</strong></label>
+                                            </div>
+                                            <p>Tem certeza que deseja remover a localidade: <strong><?= $localidade->getNomeLocalidade() ?></strong></p>
+                                            <!-- <input type="text" class="form-control bg-white bg-opacity-75 py-2" value="<?= htmlspecialchars($localidade->getNomeLocalidade()) ?>" readonly> -->
                                         </div>
-                                        <input type="text" class="form-control bg-white bg-opacity-75 py-2" value="<?= htmlspecialchars
-                                        ($localidade->getNomeLocalidade()) ?>" readonly>
-                                    </div>
 
-                                    <div class="d-flex justify-content-end">
-                                        <button type="submit" name="remover" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">REMOVER</button>
-                                    </div>
-                                </form>
-                            </div></div>
+                                        <div class="d-flex justify-content-end">
+                                            <button type="submit" name="remover" class="btn btn-botao fw-bold px-4 py-2 text-nowrap">Remover</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
                         <!-- fim da modal -->
                     <?php } ?>
